@@ -1,0 +1,17 @@
+<div class="max-w-3xl mx-auto p-6 space-y-4">
+  <h1 class="text-3xl font-bold"><%= @article.title %></h1>
+  <p class="text-sm <%= @article.published ? 'text-green-600' : 'text-gray-500' %>">
+    <%= @article.published ? "Published" : "Draft" %>
+  </p>
+  <div class="prose max-w-none"><%= simple_format(@article.body) %></div>
+
+  <div class="flex gap-2 pt-4">
+    <%= link_to "Edit", edit_article_path(@article),
+      class: "px-4 py-2 rounded-md bg-yellow-500 hover:bg-yellow-400 text-white text-sm" %>
+    <%= link_to "Back", articles_path,
+      class: "px-4 py-2 rounded-md bg-gray-100 hover:bg-gray-200 text-sm" %>
+    <%= button_to "Delete", @article, method: :delete,
+      form: { data: { turbo_confirm: "Delete this article?" } },
+      class: "px-4 py-2 rounded-md bg-red-600 hover:bg-red-500 text-white text-sm" %>
+  </div>
+</div>

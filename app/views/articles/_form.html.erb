@@ -1,0 +1,43 @@
+<%= form_with(model: article, class: "space-y-4") do |f| %>
+  <% if article.errors.any? %>
+    <div class="p-3 rounded-md bg-red-50 text-red-700">
+      <p><strong><%= pluralize(article.errors.count, "error") %></strong> prevented saving:</p>
+      <ul class="list-disc list-inside">
+        <% article.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium" %>
+    <%= f.text_field :title, 
+    class: "mt-1 w-full rounded-md border border-gray-300
+           px-3 py-2 placeholder-gray-400
+           focus:border-purple-500 focus:ring-purple-500 focus:ring-purple-300/50" %>
+
+  </div>
+
+  <div>
+    <%= f.label :body, class: "block text-sm font-medium" %>
+    <%= f.text_area :body, rows: 6,
+     class: "mt-1 w-full min-h-32 rounded-md border-gray-300
+     px-3 py-2 placeholder-gray-400
+     focus:border-purple-500 focus:ring-2 focus:ring-purple-300/50" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <%= f.check_box :published, class: "rounded border-gray-300" %>
+    <%= f.label :published, "Published", class: "text-sm" %>
+  </div>
+
+<div class="flex gap-3 pt-2">
+  <%= f.submit "Create Article", 
+    class: "px-4 py-2 rounded-md bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium" %>
+
+  <%= link_to "Back to articles", articles_path,
+    class: "px-4 py-2 rounded-md bg-sky-600 hover:bg-sky-500 text-white text-sm font-medium" %>
+</div>
+
+  <% end %>

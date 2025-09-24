@@ -1,0 +1,16 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: localhost
+  port: 5432
+  username: postgres
+  password:  "Arjeta2024!"
+  pool: 5
+
+development:
+  <<: *default
+  database: mini_blog_development
+
+test:
+  <<: *default
+  database: mini_blog_test
